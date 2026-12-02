@@ -1,27 +1,19 @@
 language: python
 matrix:
   include:
-  - python: "2.7"
+  - python: "3.10"
     env: TOX_ENV=lint
-  - python: "2.7"
-    env: TOX_ENV=py27-oauth2client1
-  - python: "2.7"
-    env: TOX_ENV=py27-oauth2client2
-  - python: "2.7"
-    env: TOX_ENV=py27-oauth2client3
-  - python: "2.7"
-    env: TOX_ENV=py27-oauth2client4
-  - python: "3.5"
-    env: TOX_ENV=py35-oauth2client1
-  - python: "3.5"
-    env: TOX_ENV=py35-oauth2client2
-  - python: "3.5"
-    env: TOX_ENV=py35-oauth2client3
-  - python: "3.5"
-    env: TOX_ENV=py35-oauth2client4
+  - python: "3.10"
+    env: TOX_ENV=py310-oauth2client1
+  - python: "3.10"
+    env: TOX_ENV=py310-oauth2client2
+  - python: "3.10"
+    env: TOX_ENV=py310-oauth2client3
+  - python: "3.10"
+    env: TOX_ENV=py310-oauth2client4
 install:
   - pip install tox
-  - pip install . argparse
+  - pip install .
 script: tox -e $TOX_ENV
 after_success:
-  - if [[ "${TOX_ENV}" == "py27-oauth2client4" ]]; then tox -e coveralls; fi
+  - if [[ "${TOX_ENV}" == "py310-oauth2client4" ]]; then tox -e coveralls; fi
