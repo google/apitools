@@ -281,7 +281,7 @@ class _DefinitionClass(type):
 
 
 if typing.TYPE_CHECKING:
-    class _EnumClassBase(_DefinitionClass, enum.EnumType):
+    class _EnumClassBase(_DefinitionClass, enum.EnumMeta):
         pass
 else:
     _EnumClassBase = _DefinitionClass
