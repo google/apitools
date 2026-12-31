@@ -50,6 +50,16 @@ class ServiceRegistry(object):
     def Validate(self):
         self.__message_registry.Validate()
 
+    def ValidateUnelidableRequestMethods(self):
+        """Check requested method IDs after all services are registered."""
+        unknown = set(self.__unelidable_request_methods)
+        for methods in self.__service_method_info_map.values():
+            unknown.difference_update(m.method_id for m in methods.values())
+        if unknown:
+            raise ValueError(
+                'Unknown method IDs in --unelidable_request_methods: %s' %
+                ', '.join(repr(method) for method in sorted(unknown)))
+
     @property
     def scopes(self):
         return sorted(list(self.__all_scopes))

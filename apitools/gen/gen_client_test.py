@@ -41,6 +41,33 @@ class ClientGenCliTest(unittest.TestCase):
                 self.assertIn('usage:', err_output)
                 self.assertIn('error: too few arguments', err_output)
 
+    def testUnelidableRequestMethods(self):
+        with test_utils.TempDir() as tmp_dir_path:
+            gen_client.main([
+                gen_client.__file__,
+                '--infile', GetTestDataPath('dns', 'dns_v1.json'),
+                '--outdir', tmp_dir_path,
+                '--overwrite',
+                '--unelidable_request_methods',
+                'dns.changes.get,dns.changes.list',
+                'client'
+            ])
+            self.assertIn('dns_v1_client.py', os.listdir(tmp_dir_path))
+
+    def testUnknownUnelidableRequestMethod(self):
+        with test_utils.TempDir() as tmp_dir_path:
+            with self.assertRaisesRegex(ValueError, r'dns\.changes\.typo'):
+                gen_client.main([
+                    gen_client.__file__,
+                    '--infile', GetTestDataPath('dns', 'dns_v1.json'),
+                    '--outdir', tmp_dir_path,
+                    '--overwrite',
+                    '--unelidable_request_methods',
+                    'dns.changes.get,dns.changes.typo',
+                    'client'
+                ])
+            self.assertEqual([], os.listdir(tmp_dir_path))
+
     def testGenClient_SimpleDocNoInit(self):
         with test_utils.TempDir() as tmp_dir_path:
             gen_client.main([
